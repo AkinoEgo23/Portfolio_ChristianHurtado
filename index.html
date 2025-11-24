@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Christian Hurtado — Game Designer Portfolio</title>
+  <meta name="description" content="Portfolio: Games, Prototypes, About">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#1f8ef1;--muted:#9aa4b2;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071021 0%,#081428 100%);color:#e6eef6;-webkit-font-smoothing:antialiased}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:transparent}
+    .logo{font-weight:700;font-size: 18px;letter-spacing:.4px}
+    nav{display:flex;gap:12px}
+    nav button{background:transparent;border:0;color:var(--muted);padding:12px 20px;font-size: 16px; border-radius:8px;cursor:pointer;font-weight:600}
+    nav button.active{color:#fff;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    main{max-width:1150px;margin:28px auto;padding:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 24px rgba(2,6,23,0.5)}
+    h1,h2,h3{margin:8px 0}
+    .row{display:flex;gap:18px}
+    .col{flex:1}
+    .thumb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .thumb-grid img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform 0.2s}
+    .thumb-grid img:hover{transform:scale(1.03)}
+    .video-wrap{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden}
+    .video-wrap iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+    .game-block{margin-bottom:20px}
+    .proto-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .proto{padding:12px;background:rgba(255,255,255,0.01);border-radius:10px}
+    .proto h3 {color:#46d352;} /* prototype titles color */
+    .proto p { margin:6px 0; font-size:14px; line-height:1.35; color: #dfeaf0; }
+    .proto .meta { color: var(--muted); font-size:13px; margin-top:6px; }
+    .proto-details strong { color: #bababa; } 
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,0.06);color: #ffffff;background-color: #b358dd;}
+    footer{color:var(--muted);text-align:center;margin-top:22px;font-size:13px}
+    @media (max-width:700px){.row{flex-direction:column}.thumb-grid img{height:100px}}
+    .hint{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* Lightbox styles */
+    #lightbox {
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,0.85);
+      z-index:1000;
+      align-items:center; justify-content:center;
+      flex-direction:column;
+    }
+    #lightbox img {
+      max-width:90%; max-height:80%;
+      border-radius:10px;
+      box-shadow:0 0 20px rgba(0,0,0,0.8);
+    }
+    #lightbox .controls {
+      margin-top:10px;
+      color:white; font-size:18px;
+    }
+    #lightbox .nav-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      font-size:40px; color:white; background:none; border:none;
+      cursor:pointer; padding:10px; user-select:none;
+    }
+    #lightbox .prev {left:20px;}
+    #lightbox .next {right:20px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Christian Hurtado — <span style="color:#b358dd">Game Designer</span></div>
+    <nav aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="games">Games</button>
+      <button class="tab-btn" data-tab="prototypes">Prototypes</button>
+      <button class="tab-btn" data-tab="about">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- GAMES TAB -->
+    <section id="games" class="card tab-content">
+      <h1 id="main-game-title" style="color:#46d352">Main Game Title</h1>
+      <div class="row">
+        <div class="col">
+          <div class="game-block card">
+            <h2><span style="color:#bababa">About the game</span></h2>
+            <p id="main-game-desc">Replace this text with a short paragraph describing the game and your role.</p>
+          </div>
+
+          <div class="game-block card">
+            <h3><span style="color:#bababa">Screenshots</span></h3>
+            <div class="thumb-grid" id="main-game-screenshots"></div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card">
+            <h3><span style="color:#bababa">Trailer</span></h3>
+            <div class="video-wrap" id="main-game-video"></div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3><span style="color:#bababa">My contributions</span></h3>
+            <ul id="main-game-contrib"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTOTYPES TAB -->
+    <section id="prototypes" class="card tab-content" style="display:none">
+      <div class="proto-list" id="proto-list"></div>
+    </section>
+
+    <!-- ABOUT TAB -->
+    <section id="about" class="card tab-content" style="display:none">
+    <h1 style="color:#bababa">About Me</h1>
+      <p id="about-text"></p>
+<div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+  <a id="cv-link" class="btn" href="assets/ChristianHurtadoCV.pdf" target="_blank" rel="noopener">Download CV</a>
+</div>
+    </section>
+  </main>
+
+  <!-- Lightbox container -->
+  <div id="lightbox">
+    <button class="nav-btn prev">❮</button>
+    <img src="" alt="enlarged screenshot">
+    <button class="nav-btn next">❯</button>
+    <div class="controls" id="lightbox-counter"></div>
+  </div>
+
+  <script>
+    const siteData = {
+      mainGame: {
+        title: "Vegangsters",
+        description: "A PC deck-building roguelike where real-time action challenges your reaction and strategy skills. Face the deadliest criminals in intense turn-based combat, where each card defines the pace of the battle and save the city from the Vegangsters!",
+        screenshots: [
+          "assets/2025_Vegangsters1.png",
+          "assets/2025_Vegangsters2.png",
+          "assets/2025_Vegangsters3.png",
+          "assets/2025_Vegangsters4.png"
+        ],
+        videoId: "62Dsrscbxyo",
+        contributions: [
+          "Designed core gameplay loop and progression.",
+          "Led card and enemy design.",
+          "Wrote all the narrative elements.",
+          "Defined UX flows and HUD mockups.",
+          "Ran playtests and tuned QA and difficulty.",
+          "Produced hand in hand with programming and art."
+        ]
+      },
+
+      prototypes: [
+        {
+          title: "Beastamer (2025)",
+          description: "Summon animal spirits to fight through an enemy-filled tunnel and escape.",
+          genre: "Survivors-like, Gacha",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer, Programmer & Artist<br><br>",
+          screenshots: ["assets/2025_Beastamer1.png","assets/2025_Beastamer2.png","assets/2025_Beastamer3.png"],
+          videoId: "Nco3mcX2cLI"
+        },
+        {
+          title: "Beenfinity (2025)",
+          description: "Collect honey, place bees in the hive and create a satisfying motion.",
+          genre: "Incremental",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer, Programmer & Artist<br><br>",
+          screenshots: ["assets/2025_Beenfinity1.png","assets/2025_Beenfinity2.png","assets/2025_Beenfinity3.png"],
+          videoId: "aUdX-f9hVlc"
+        },
+        {
+          title: "Sudokard (2025)",
+          description: "Place numbers in the form of cards to solve the Balatro Sudoku.",
+          genre: "Cards, Strategy",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer & Programmer<br><br>",
+          screenshots: ["assets/2025_Sudokard1.png","assets/2025_Sudokard2.png","assets/2025_Sudokard3.png"],
+          videoId: "8Va4QcfkHKY"
+        },
+        {
+          title: "Outlaw (2025)",
+          description: "Keep upgrading your disastrous revolver until you can eliminate every outlaw.",
+          genre: "Incremental, Shooter",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer, Programmer & Artist<br><br>",
+          screenshots: ["assets/2025_Outlaw1.png","assets/2025_Outlaw2.png","assets/2025_Outlaw3.png"],
+          videoId: "GRHLSQer31Q"
+        },
+        {
+          title: "Farmer-Chef (2025)",
+          description: "During the day, harvest like a farmer. When night falls, cook.",
+          genre: "Incremental",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer & Programmer<br><br>",
+          screenshots: ["assets/2025_FarmerChef1.png","assets/2025_FarmerChef2.png","assets/2025_FarmerChef3.png"],
+          videoId: "Q4n5SqJZSzA"
+        },
+        {
+          title: "MvH (2022)",
+          description: "Try to survive with 4 different characters against a swarm of enemies.",
+          genre: "Arcade Survival",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer & Programmer<br><br>",
+          screenshots: ["assets/2022_MvH1.png","assets/2022_MvH2.png","assets/2022_MvH3.png"],
+          videoId: "PViqPf-YjIQ"
+        },
+        {
+          title: "Collapse Rescue City (2021)",
+          description: "Prevent the collapse of world cities through strategic placements.",
+          genre: "Puzzle",
+          platform: "Mobile",
+          engine: "Unity",
+          roles: "Designer<br><br>",
+          screenshots: ["assets/2021_CRCH1.png","assets/2021_CRCH2.png","assets/2021_CRCH3.png"],
+          videoId: "53xY9-6uo5A"
+        },
+        {
+          title: "Fishmon (2021)",
+          description: "Catch different creatures, sell them and upgrade your boat until you complete the Fishdex.",
+          genre: "Fishing",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer<br><br>",
+          screenshots: ["assets/2021_Fishmon1.png","assets/2021_Fishmon2.png","assets/2021_Fishmon3.png"],
+          videoId: "H2I-mQ9yYts"
+        },
+        {
+          title: "Akari (2020)",
+          description: "Place will-o-wisps in cemeteries until you complete the Akari puzzles.",
+          genre: "Puzzle",
+          platform: "PC",
+          engine: "Unity",
+          roles: "Designer<br><br>",
+          screenshots: ["assets/2020_Akari1.png","assets/2020_Akari2.png","assets/2020_Akari3.png"],
+          videoId: "kO0_8MrvgiQ"
+        }
+      ],
+
+      about: {
+        text: "I’m Christian, a game designer from Spain with over four years of professional experience. I hold two degrees that provided me with a broad foundation across multiple disciplines, with a strong focus on design.<br><br>Initially, my work focused exclusively on game design, but in recent months I have expanded my skill set to include programming and pixel art, enabling me to contribute more effectively during prototyping. I am proficient with Unity, Photoshop, and Google Sheets, and I enjoy leveraging these tools to bring ideas to life.<br><br>I am now seeking an opportunity to join a collaborative team where I can further sharpen my skills, learn from experienced colleagues, and help create engaging, high-quality games.<br><br>",
+        cvLink: "assets/ChristianHurtadoCV.pdf",
+      }
+    };
+
+    function el(q, parent=document){return parent.querySelector(q)}
+    function elAll(q, parent=document){return Array.from(parent.querySelectorAll(q))}
+
+    let lightboxImages = [];
+    let currentIndex = 0;
+
+    function openLightbox(images, index){
+      lightboxImages = images.slice(); // clone array
+      currentIndex = index || 0;
+      updateLightbox();
+      el('#lightbox').style.display = 'flex';
+    }
+
+    function updateLightbox(){
+      const img = el('#lightbox img');
+      img.src = lightboxImages[currentIndex] || '';
+      el('#lightbox-counter').textContent = (lightboxImages.length ? (currentIndex+1) + " / " + lightboxImages.length : '');
+    }
+
+    function closeLightbox(){ el('#lightbox').style.display = 'none'; el('#lightbox img').src = ''; }
+    function prevImage(){ if(!lightboxImages.length) return; currentIndex = (currentIndex-1+lightboxImages.length)%lightboxImages.length; updateLightbox(); }
+    function nextImage(){ if(!lightboxImages.length) return; currentIndex = (currentIndex+1)%lightboxImages.length; updateLightbox(); }
+
+    function renderMainGame(){
+      el('#main-game-title').textContent = siteData.mainGame.title;
+      el('#main-game-desc').textContent = siteData.mainGame.description;
+      const screenshots = el('#main-game-screenshots'); screenshots.innerHTML = '';
+      siteData.mainGame.screenshots.forEach((src,i)=>{
+        const img = document.createElement('img');
+        img.src = src; img.alt = siteData.mainGame.title + ' screenshot';
+        img.addEventListener('click', ()=>openLightbox(siteData.mainGame.screenshots,i));
+        screenshots.appendChild(img);
+      });
+      const videoWrap = el('#main-game-video'); videoWrap.innerHTML='';
+      if(siteData.mainGame.videoId){
+        const iframe=document.createElement('iframe');
+        iframe.src='https://www.youtube.com/embed/'+siteData.mainGame.videoId+'?rel=0';
+        iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen=true;
+        videoWrap.appendChild(iframe);
+      }
+      const contribEl=el('#main-game-contrib'); contribEl.innerHTML='';
+      siteData.mainGame.contributions.forEach(it=>{
+        const li=document.createElement('li'); li.textContent=it; contribEl.appendChild(li);
+      });
+    }
+
+    function renderPrototypes(){
+      const list = el('#proto-list'); list.innerHTML='';
+      siteData.prototypes.forEach(p=>{
+        const card=document.createElement('div'); card.className='proto';
+        const h=document.createElement('h3'); h.textContent=p.title; card.appendChild(h);
+
+        // structured details
+        const details=document.createElement('div');
+        details.className = 'proto-details';
+        details.innerHTML = `
+          <p><strong></strong> ${p.description || ''}</p>
+          <p><strong>Genre:</strong> ${p.genre || ''}</p>
+          <p><strong>Platform:</strong> ${p.platform || ''}</p>
+          <p><strong>Engine:</strong> ${p.engine || ''}</p>
+          <p><strong>Roles:</strong> ${p.roles || ''}</p>
+        `;
+        card.appendChild(details);
+
+        const grid=document.createElement('div'); grid.className='thumb-grid';
+        (p.screenshots || []).forEach((s,i)=>{
+          const img=document.createElement('img'); img.src=s; img.alt=p.title + ' screenshot';
+          img.addEventListener('click', ()=>openLightbox(p.screenshots,i));
+          grid.appendChild(img);
+        });
+        card.appendChild(grid);
+
+        const vidWrap=document.createElement('div'); vidWrap.className='video-wrap'; vidWrap.style.marginTop='10px';
+        if(p.videoId){
+          const ifr=document.createElement('iframe');
+          ifr.src='https://www.youtube.com/embed/'+p.videoId+'?rel=0';
+          ifr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          ifr.allowFullscreen=true;
+          vidWrap.appendChild(ifr);
+        }
+        card.appendChild(vidWrap);
+        list.appendChild(card);
+      });
+    }
+
+    function renderAbout(){
+      el('#about-text').innerHTML = siteData.about.text;
+      el('#cv-link').href = siteData.about.cvLink;
+    }
+
+    function init(){
+      renderMainGame(); renderPrototypes(); renderAbout();
+      // tabs
+      elAll('.tab-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          elAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab=btn.dataset.tab;
+          elAll('.tab-content').forEach(s=>s.style.display=(s.id===tab)?'block':'none');
+        })
+      })
+      // lightbox buttons
+      el('#lightbox .prev').addEventListener('click', prevImage);
+      el('#lightbox .next').addEventListener('click', nextImage);
+      el('#lightbox').addEventListener('click', e=>{
+        if(e.target.id==='lightbox') closeLightbox();
+      });
+      // keyboard navigation
+      document.addEventListener('keydown', e=>{
+        if(getComputedStyle(el('#lightbox')).display==='flex'){
+          if(e.key==='ArrowLeft') prevImage();
+          if(e.key==='ArrowRight') nextImage();
+          if(e.key==='Escape') closeLightbox();
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
